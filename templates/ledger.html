@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Ledger</title>
+</head>
+
+<body>
+
+<h1>Customer Ledger</h1>
+
+<form method="GET" action="/ledger">
+
+    <label>Select Customer</label><br>
+
+    <select name="customer">
+
+        {% for customer in customers %}
+
+        <option value="{{ customer['id'] }}">
+            {{ customer['name'] }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<hr>
+
+{% if ledger %}
+
+<h2>{{ ledger.customer['name'] }}</h2>
+
+<p>
+<b>Opening Balance:</b>
+₹{{ ledger.customer['opening_balance'] }}
+</p>
+
+<p>
+<b>Total Bills:</b>
+₹{{ ledger.total_bills }}
+</p>
+
+<p>
+<b>Total Collections:</b>
+₹{{ ledger.total_collections }}
+</p>
+
+<h2>
+Current Pending:
+₹{{ ledger.pending_balance }}
+</h2>
+
+<hr>
+
+<h3>Bill History</h3>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>Date</th>
+    <th>Weight</th>
+    <th>Rate</th>
+    <th>Bill Amount</th>
+</tr>
+
+{% for bill in ledger.bills %}
+
+<tr>
+    <td>{{ bill['bill_date'] }}</td>
+    <td>{{ bill['weight'] }}</td>
+    <td>{{ bill['rate'] }}</td>
+    <td>{{ bill['bill_amount'] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h3>Collection History</h3>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>Date</th>
+    <th>PhonePe</th>
+    <th>Cash</th>
+    <th>Total</th>
+</tr>
+
+{% for c in ledger.collections %}
+
+<tr>
+    <td>{{ c['collection_date'] }}</td>
+    <td>{{ c['phonepe'] }}</td>
+    <td>{{ c['cash'] }}</td>
+    <td>{{ c['total_collection'] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+<br><br>
+
+<a href="/">
+    <button>Back Home</button>
+</a>
+
+</body>
+</html>
